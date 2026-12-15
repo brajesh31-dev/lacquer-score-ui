@@ -1,5 +1,5 @@
 import {copyFile,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
-const controls=["comparator", "conversion", "register", "batch-gauge", "repeatability", "stack-limits", "shim-stack", "pin-gauge", "zero-correction", "pattern-spacing"];
+const controls=['beat','tempo','accent','grouping','count-in','rests','repetitions','swing','signature','offset'];
 const sha=process.env.GITHUB_SHA??null;
 if(sha!==null&&!/^[0-9a-f]{40}$/.test(sha))throw new Error('Invalid source revision');
 const {version}=JSON.parse(await readFile('package.json','utf8'));
