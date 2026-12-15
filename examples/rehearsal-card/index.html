@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal card · Lacquer Score UI</title><link rel="stylesheet" href="./card.css"><script type="module" src="./card.js"></script></head>
+<body><main>
+<header><a href="../../">Back to Lacquer Score</a><p class="flag">Lacquer Score / Rehearsal Sheet 01</p><h1>Rehearsal card</h1><p>Compare the length of a written measure with a swing subdivision. The two instruments have independent tempo fields so you can compare two passages.</p></header>
+<div class="instruments"><section aria-labelledby="measure"><h2 id="measure">Measure timing</h2><lacquer-tempo></lacquer-tempo></section>
+<section aria-labelledby="subdivision"><h2 id="subdivision">Swing timing</h2><lacquer-swing></lacquer-swing></section></div>
+<section aria-labelledby="notes"><p class="flag">Printable rehearsal notes</p><h2 id="notes">Timing figures</h2><output role="status" aria-live="polite" aria-atomic="true" id="result">Preparing figures…</output>
+<p>This card compares model values. It does not play audio, change the pattern editor, or save a score.</p><button id="print" type="button" disabled>Print rehearsal card</button></section>
+</main></body></html>
