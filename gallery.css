@@ -1,7 +1,8 @@
-:root{color-scheme:dark;background:#170c23;color:#fff0dc;font:16px/1.5 system-ui}
-*{box-sizing:border-box}body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 18% 2%,#514062,transparent 49%),#180d23}
-main{max-width:72rem;margin:auto;padding:clamp(1rem,4vw,3.2rem)}
-header{padding:.8rem 0 1.5rem;border-top:1px solid #9c86a8}h1{font:normal clamp(3.15rem,9vw,7rem)/.92 Georgia,serif;letter-spacing:-.066em;margin:.55rem 0 1rem;color:#c5f1e7}
-header p:last-child{font:clamp(1rem,2.5vw,1.3rem)/1.4 Georgia,serif;max-width:30rem;margin:0}.series{font:700 .75rem ui-monospace,monospace;letter-spacing:.14em;color:#e5ba91}
-nav{padding:1rem 0}nav ul{display:flex;flex-wrap:wrap;gap:.45rem 1.05rem;list-style:none;margin:0;padding:0}
-a{color:#c3eee3;text-underline-offset:.18rem}a:focus-visible{outline:2px solid #f4c698;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.85rem;align-items:start}footer{padding:1.15rem 0;font-size:.9rem}
+:root{color-scheme:dark;background:#1e1926;color:#f2dfce;font:15px/1.5 system-ui}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 31% -25%,#65505f,transparent 54%) fixed,#211b29}
+main{max-width:65rem;margin:auto;padding:clamp(.86rem,3vw,2.4rem)}
+header{padding:.62rem 0 1.15rem;border-bottom:1px solid #76626c;margin-bottom:.9rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+h1{font:normal clamp(2.2rem,6.8vw,4.6rem)/.97 Georgia,serif;letter-spacing:-.068em;margin:.38rem 0 0;color:#daead9}
+header p:last-child{font-size:.9rem;max-width:19rem;margin:0;color:#d5b9a8}.series{font:700 .66rem ui-monospace,monospace;letter-spacing:.13em;color:#efba93;margin:0}
+nav{padding:.72rem 0}nav ul{display:flex;flex-wrap:wrap;gap:.34rem .85rem;list-style:none;margin:0;padding:0}
+a{color:#ceddd2;text-underline-offset:.18rem}a:focus-visible{outline:2px solid #f4c698;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.72rem;align-items:start}footer{padding:1.12rem 0;font-size:.82rem;color:#cab0a3}
