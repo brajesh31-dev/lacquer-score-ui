@@ -109,6 +109,22 @@ try{
  }
  assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
  if(proof)await m.screenshot({path:join(proof,'gallery-mobile-reduced.png'),fullPage:true});
+ assert.equal((await m.goto(base+'/examples/rehearsal-card/')).status(),200);
+ const rehearsal=m.locator('#result');
+ const print=m.getByRole('button',{name:'Print rehearsal card'});
+ const measure=m.locator('lacquer-tempo').getByLabel('Beats per measure',{exact:true});
+ assert.equal(await rehearsal.textContent(),'Measure 2000 ms · Swing 335 + 165 ms');
+ assert.equal(await print.isEnabled(),true);
+ await measure.fill('5');
+ assert.equal(await rehearsal.textContent(),'Measure 2500 ms · Swing 335 + 165 ms');
+ await measure.fill('');
+ assert.equal(await rehearsal.textContent(),'Enter valid measure inputs · Swing 335 + 165 ms');
+ assert.equal(await print.isEnabled(),false);
+ await measure.fill('4');
+ assert.equal(await rehearsal.textContent(),'Measure 2000 ms · Swing 335 + 165 ms');
+ assert.equal(await print.isEnabled(),true);
+ assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
+ if(proof)await m.screenshot({path:join(proof,'rehearsal-card-mobile.png'),fullPage:true});
  await ctx.close();assert.deepEqual(errors,[]);
- console.log('Chromium verified gallery and ten isolated routes, actual elapsed grid and count-in steps, each calculator, keyboard and 390px touch with reduced motion.');
+ console.log('Chromium verified gallery and ten isolated routes, actual elapsed grid and count-in steps, each calculator, printable rehearsal card, keyboard and 390px touch with reduced motion.');
 }finally{await browser.close();server.close()}
