@@ -1,0 +1,6 @@
+# Lacquer Score UI
+> Ten silent originals for rhythm planning, arranging and practice.
+- [API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Verification](docs/VERIFICATION.md)
