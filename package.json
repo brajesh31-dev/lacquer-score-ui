@@ -1,0 +1,57 @@
+{
+  "name": "@brajesh31-dev/lacquer-score-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Silent rhythm planning instruments with carved lacquer visuals.",
+  "exports": {
+    ".": "./lacquer-score-ui.js",
+    "./beat": "./beat/beat.js",
+    "./tempo": "./tempo/tempo.js",
+    "./accent": "./accent/accent.js",
+    "./grouping": "./grouping/grouping.js",
+    "./count-in": "./count-in/count-in.js",
+    "./rests": "./rests/rests.js",
+    "./repetitions": "./repetitions/repetitions.js",
+    "./swing": "./swing/swing.js",
+    "./signature": "./signature/signature.js",
+    "./offset": "./offset/offset.js"
+  },
+  "files": [
+    "lacquer-score-ui.js",
+    "beat/beat.js",
+    "tempo/tempo.js",
+    "accent/accent.js",
+    "grouping/grouping.js",
+    "count-in/count-in.js",
+    "rests/rests.js",
+    "repetitions/repetitions.js",
+    "swing/swing.js",
+    "signature/signature.js",
+    "offset/offset.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lacquer-score-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/lacquer-score-ui/",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
