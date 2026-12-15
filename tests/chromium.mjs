@@ -50,8 +50,8 @@ try{
  assert.equal(await pad.getAttribute('data-pressed'),'true');
  assert.equal(await string.getAttribute('data-amplitude'),'-8.00');
  assert.equal((await b.evaluate(e=>e.value)).grid[1][1],false);
- if(proof)await b.screenshot({path:join(proof,'board-01-preload.png')});
- await p.mouse.up();
+ if(proof)await p.screenshot({path:join(proof,'board-01-preload.png')});
+ await p.mouse.up();assert.equal(await pad.getAttribute('aria-pressed'),'true');
  const paint=await b.evaluate(async e=>{
   const root=e.shadowRoot,str=root.querySelector('.string[data-row="1"]'),echo=root.querySelector('.echo-track[data-row="1"] .signal');
   const started=performance.now(),samples=[];
