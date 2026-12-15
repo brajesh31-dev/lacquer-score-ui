@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
+<title id="title">Lacquer Score UI</title><desc id="desc">Mint strings and beat studs engraved across a dark violet lacquer notebook with copper accents.</desc>
+<defs><pattern id="scratch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 8 8 1" stroke="#b5cbbf" stroke-width=".45" stroke-opacity=".23"/></pattern><linearGradient id="lacquer" x2="0" y2="1"><stop stop-color="#614062"/><stop offset="1" stop-color="#281831"/></linearGradient></defs>
+<path fill="#1b1028" d="M0 0h1000v380H0z"/><path fill="url(#lacquer)" d="M437 81q238-56 514 0v216q-251 51-514 0Z"/><path fill="url(#scratch)" d="M437 81q238-56 514 0v216q-251 51-514 0Z"/>
+<path d="M448 91q237-51 492 0v194q-249 46-492 0Z" fill="none" stroke="#a68ba9"/>
+<path d="M473 137q219-28 440 0m-440 62q219-28 440 0m-440 62q219-28 440 0" fill="none" stroke="#9bcdc5" stroke-width="2"/>
+<path d="M705 105v174" stroke="#eab687" stroke-width="2"/><path fill="#eab687" d="m695 97 10 13 10-13z"/>
+<g fill="#c1f2e7"><circle cx="485" cy="135" r="6"/><circle cx="701" cy="123" r="6"/><circle cx="629" cy="186" r="6"/><circle cx="842" cy="191" r="6"/><circle cx="560" cy="252" r="6"/><circle cx="772" cy="249" r="6"/><circle cx="911" cy="261" r="6"/></g>
+<g font-family="Georgia,serif" font-size="66" fill="#c5f1e7"><text x="48" y="159">Lacquer</text><text x="48" y="228">Score UI</text></g>
+<g font-family="monospace" font-size="15" fill="#e5ba91" letter-spacing="3"><text x="49" y="89">RHYTHM NOTEBOOK</text><text x="49" y="296">ARRANGE / COUNT / ALIGN</text></g>
+</svg>
