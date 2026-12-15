@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/lacquer-score-ui-beat",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Carved beat grid by Lacquer Score UI",
+  "exports": "./beat.js",
+  "files": [
+    "beat.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lacquer-score-ui.git"
+  },
+  "sideEffects": true
+}
