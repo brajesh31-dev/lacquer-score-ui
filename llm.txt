@@ -2,5 +2,9 @@
 > Ten silent originals for rhythm planning, arranging and practice.
 - [API](docs/API.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Install](docs/INSTALL.md)
+- [Rhythm math](docs/RHYTHM-MATH.md)
+- [Rehearsal card](examples/rehearsal-card/index.html)
 - [Accessibility](ACCESSIBILITY.md)
+- [Support](SUPPORT.md)
 - [Verification](docs/VERIFICATION.md)
