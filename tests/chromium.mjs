@@ -45,9 +45,31 @@ try{
  await target.press('Escape');assert.equal(await target.getAttribute('aria-pressed'),'false');
  await target.press('Space');await b.getByRole('button',{name:'Save beat grid'}).press('Enter');
  assert.equal((await b.evaluate(e=>e.value)).grid[0][1],true);
+ const pad=b.getByRole('button',{name:'Backbeat step 2'}),coords=await pad.boundingBox(),string=b.locator('.string[data-row="1"]');
+ await p.mouse.move(coords.x+coords.width/2,coords.y+coords.height/2);await p.mouse.down();
+ assert.equal(await pad.getAttribute('data-pressed'),'true');
+ assert.equal(await string.getAttribute('data-amplitude'),'-8.00');
+ assert.equal((await b.evaluate(e=>e.value)).grid[1][1],false);
+ if(proof)await b.screenshot({path:join(proof,'board-01-preload.png')});
+ await p.mouse.up();
+ const paint=await b.evaluate(async e=>{
+  const root=e.shadowRoot,str=root.querySelector('.string[data-row="1"]'),echo=root.querySelector('.echo-track[data-row="1"] .signal');
+  const started=performance.now(),samples=[];
+  await new Promise(done=>{const sample=()=>{samples.push(Number(str.dataset.amplitude));if(performance.now()-started<260)requestAnimationFrame(sample);else done()};requestAnimationFrame(sample)});
+  return {samples,echo:echo.dataset.live};
+ });
+ assert.ok(Math.min(...paint.samples)<-1.5&&Math.max(...paint.samples)>1.5&&Math.abs(paint.samples.at(-1))<.6,JSON.stringify(paint));
+ assert.equal(paint.echo,'true');assert.equal(await pad.getAttribute('aria-pressed'),'true');
+ assert.equal((await b.evaluate(e=>e.value)).grid[1][1],false);
+ if(proof)await b.screenshot({path:join(proof,'board-02-resonance.png')});
+ await p.waitForFunction(()=>document.querySelector('lacquer-beat').shadowRoot.querySelector('.string[data-row="1"]').dataset.amplitude==='0.00');
+ assert.equal(await pad.getAttribute('aria-pressed'),'true');
+ if(proof)await b.screenshot({path:join(proof,'board-03-settled-draft.png')});
+ await pad.press('Escape');assert.equal(await pad.getAttribute('aria-pressed'),'false');
+
  await b.getByRole('button',{name:'Audition draft'}).press('Enter');
  await p.waitForFunction(()=>Number(document.querySelector('lacquer-beat').shadowRoot.querySelector('svg').dataset.step)>=1);
- const cue=await b.locator('svg').evaluate(e=>({step:Number(e.dataset.step),x:Number.parseFloat(e.style.getPropertyValue('--x'))}));assert.equal(cue.x,cue.step*46.5);
+ const cue=await b.locator('svg').evaluate(e=>({step:Number(e.dataset.step),x:Number.parseFloat(e.style.getPropertyValue('--x'))}));assert.equal(cue.x,cue.step*56.5);
  if(proof)await p.screenshot({path:join(proof,'beat-audition.png'),fullPage:true});
  await p.waitForFunction(()=>document.querySelector('lacquer-beat').shadowRoot.querySelector('[role=status]').textContent==='Audition complete.');
  const ci=p.locator('lacquer-count-in');await ci.getByRole('spinbutton',{name:'Count-in beats'}).fill('1');
@@ -57,7 +79,7 @@ try{
  await ci.getByRole('button',{name:'Cancel count-in'}).press('Escape');
  assert.match(await ci.locator('p[role=status]').textContent(),/cancelled/);
  for(const [slug,label,value,result] of edits){
-  const c=p.locator('lacquer-'+slug),field=c.getByLabel(label,{exact:true});await field.focus();await field.fill(value);assert.match(await c.getByRole('status').textContent(),result);
+  const c=p.locator('lacquer-'+slug),field=c.getByLabel(label,{exact:true});const before=await c.locator('.mechanism').evaluate(e=>e.innerHTML);await field.focus();await field.fill(value);assert.match(await c.getByRole('status').textContent(),result);assert.notEqual(await c.locator('.mechanism').evaluate(e=>e.innerHTML),before,slug);
  }
  if(proof)await p.screenshot({path:join(proof,'gallery-desktop.png'),fullPage:true});
  for(const slug of slugs){
@@ -68,12 +90,14 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
  const m=await ctx.newPage();m.on('pageerror',e=>errors.push(String(e)));await m.goto(base+'/');
  const mb=m.locator('lacquer-beat');
- await mb.getByRole('button',{name:'Shimmer step 2'}).tap();await mb.getByRole('button',{name:'Save beat grid'}).tap();
+ await mb.getByRole('button',{name:'Shimmer step 2'}).tap();
+ assert.equal(await mb.locator('.string[data-row="2"]').getAttribute('data-amplitude'),'0.00');
+ await mb.getByRole('button',{name:'Save beat grid'}).tap();
  assert.equal((await mb.evaluate(e=>e.value)).grid[2][1],true);
  await mb.getByRole('button',{name:'Audition draft'}).tap();assert.equal(await mb.locator('.string').first().evaluate(e=>getComputedStyle(e).animationName),'none');
  await mb.getByRole('button',{name:'Stop audition'}).tap();
  const mc=m.locator('lacquer-count-in');await mc.getByRole('button',{name:'Start count-in'}).tap();
- assert.equal(await mc.locator('output').evaluate(e=>getComputedStyle(e).animationName),'none');
+ assert.equal(await mc.locator('.halo').evaluate(e=>getComputedStyle(e).animationName),'none');
  await mc.getByRole('button',{name:'Cancel count-in'}).tap();
  for(const [slug,label,value,result] of edits){
   const c=m.locator('lacquer-'+slug),field=c.getByLabel(label,{exact:true});await field.tap();await field.fill(value);assert.match(await c.getByRole('status').textContent(),result);
