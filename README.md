@@ -2,9 +2,25 @@
 
 ![Carved lacquer notebook with cool strings and copper playhead](docs/hero.svg)
 
-Ten silent browser instruments for rhythm arrangement and deliberate practice. Start with an eight-step beat grid, then measure, compare, and annotate your playing. No sample libraries, audio, or uploads are required.
+Ten silent browser instruments for planning rhythm, arranging patterns and comparing practice timings. Draft a three-string bar, inspect how it fits against a written measure, or let a visual count-in cue an entrance. No samples, microphone, account or uploads.
 
-Run `python3 -m http.server 8000` and open `http://localhost:8000/` to use every component in the gallery.
+[🎛️ Live gallery](https://brajesh31-dev.github.io/lacquer-score-ui/) · [📝 Rehearsal card](https://brajesh31-dev.github.io/lacquer-score-ui/examples/rehearsal-card/) · [📦 Releases](https://github.com/brajesh31-dev/lacquer-score-ui/releases) · [⚖️ MIT license](LICENSE)
+
+## Contents
+
+- [🎼 Start playing](#-start-playing)
+- [🪕 Instrument index](#-instrument-index)
+- [📝 Use the rehearsal card](#-use-the-rehearsal-card)
+- [🔌 Integrate a single tool](#-integrate-a-single-tool)
+- [📚 Guides and verification](#-guides-and-verification)
+
+## 🎼 Start playing
+
+Open the gallery or run `python3 -m http.server 8000` from a source checkout and visit `http://localhost:8000/`. Serve the project over HTTP rather than opening an HTML file directly, so the browser can resolve its JavaScript modules. The original tools use native controls or keyboard-operable buttons; no build step is required for source demos.
+
+Begin on Carved Beat Grid. Move between pads with the arrow keys, toggle with Space, and choose **Save beat grid** to commit the draft. **Audition draft** plays a silent visual bar from the draft, not an audio sample. Press Escape in the grid to restore the saved state; stopping an audition is separate from saving. Refreshing the page does not make a saved grid into durable storage: applications that need persistence should store the [public value](docs/API.md).
+
+## 🪕 Instrument index
 
 | Tool | Isolated demo | Purpose |
 | --- | --- | --- |
@@ -19,12 +35,34 @@ Run `python3 -m http.server 8000` and open `http://localhost:8000/` to use every
 | Rhythm Signature | [Signature](signature/index.html) | Normalize accent, hit, and rest notation. |
 | Alignment Offset | [Offset](offset/index.html) | Calculate early or late onset relative to a reference. |
 
-Install a standalone scoped archive `@brajesh31-dev/lacquer-score-ui-{slug}` by running `npm pack ./beat` (or another slug) then `npm install --offline /absolute/path/to/archive.tgz` in a separate project. The umbrella `@brajesh31-dev/lacquer-score-ui` packs via `npm pack .`.
+## 📝 Use the rehearsal card
 
-Read [API](docs/API.md), [choreography](docs/ARCHITECTURE.md), [accessibility](ACCESSIBILITY.md), and [verification](docs/VERIFICATION.md). Local package archives do not imply hosted publication. See [release gates](RELEASE.md). Original source and art by Brajesh Kumar, [MIT](LICENSE).
+The [printable rehearsal card](examples/rehearsal-card/index.html) pairs the original Tempo Clock and Swing Split. At 120 BPM with four beats per measure, the measure is 2,000 ms. The independent swing tool at 120 BPM and 67% splits its 500 ms beat into 335 ms and 165 ms. Change the measure to five beats: the measure becomes 2,500 ms while the swing result stays the same. A cleared or invalid field disables printing until corrected. It is a comparison sheet, not a metronome or an exported score.
 
-## Hosted tools and archives
+Read [rhythm math](docs/RHYTHM-MATH.md) for the units and worked examples.
 
-[Live gallery](https://brajesh31-dev.github.io/lacquer-score-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/lacquer-score-ui/releases).
+## 🔌 Integrate a single tool
 
-Use `https://npm.pkg.github.com` for the `@brajesh31-dev` scope and authenticate locally before installing `@brajesh31-dev/lacquer-score-ui@1.0.0` or a tool from the table. Browser-only projects can serve the tagged download without a registry account. This instrument is intentionally silent.
+From a source checkout, copy the isolated module at `tempo/tempo.js` and its license. Import it once and create the element in your app:
+
+```html
+<script type="module" src="./tempo/tempo.js"></script>
+<lacquer-tempo></lacquer-tempo>
+```
+
+Use a package when you need stable exports. For the published umbrella, scope `@brajesh31-dev` to `https://npm.pkg.github.com` and authenticate locally as described in [installation](docs/INSTALL.md); never commit a registry token. For offline installs, use the tagged archives, or run `npm pack .` for the umbrella and `npm pack ./tempo` for the standalone archive. Pack files only represent a local distribution unless their registry or release is verified.
+
+## 📚 Guides and verification
+
+| Need | Start here |
+| --- | --- |
+| Component values, event semantics and module exports | [API](docs/API.md) |
+| Draft, accepted values, rendering and timers | [Architecture](docs/ARCHITECTURE.md) |
+| Rhythm units, independent tempos and print behavior | [Rhythm math](docs/RHYTHM-MATH.md) |
+| Keyboard, touch and reduced-motion checks | [Accessibility](ACCESSIBILITY.md) |
+| Source, package and browser integration | [Installation](docs/INSTALL.md) |
+| Browser tests and exact source evidence | [Verification](docs/VERIFICATION.md) |
+| Help, community standards and reproduction tips | [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) |
+| Release and private vulnerability routing | [Release gates](RELEASE.md) · [Security](SECURITY.md) |
+
+Original source and art by Brajesh Kumar. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
