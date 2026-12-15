@@ -55,7 +55,7 @@ try{
  await p.waitForFunction(()=>document.querySelector('lacquer-count-in').shadowRoot.querySelector('output').value==='GO');
  await ci.getByRole('button',{name:'Start count-in'}).press('Enter');
  await ci.getByRole('button',{name:'Cancel count-in'}).press('Escape');
- assert.match(await ci.getByRole('status').textContent(),/cancelled/);
+ assert.match(await ci.locator('p[role=status]').textContent(),/cancelled/);
  for(const [slug,label,value,result] of edits){
   const c=p.locator('lacquer-'+slug),field=c.getByLabel(label,{exact:true});await field.focus();await field.fill(value);assert.match(await c.getByRole('status').textContent(),result);
  }
