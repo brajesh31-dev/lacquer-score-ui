@@ -8,17 +8,21 @@ Ten silent browser instruments for planning rhythm, arranging patterns and compa
 
 ## Contents
 
-- [🎼 Start playing](#-start-playing)
-- [🪕 Instrument index](#-instrument-index)
-- [📝 Use the rehearsal card](#-use-the-rehearsal-card)
-- [🔌 Integrate a single tool](#-integrate-a-single-tool)
-- [📚 Guides and verification](#-guides-and-verification)
+- [🎼 Start playing](#start-playing)
+- [🪕 Instrument index](#instrument-index)
+- [📝 Use the rehearsal card](#use-the-rehearsal-card)
+- [🔌 Integrate a single tool](#integrate-a-single-tool)
+- [📚 Guides and verification](#guides-and-verification)
+
+<a id="start-playing"></a>
 
 ## 🎼 Start playing
 
 Open the gallery or run `python3 -m http.server 8000` from a source checkout and visit `http://localhost:8000/`. Serve the project over HTTP rather than opening an HTML file directly, so the browser can resolve its JavaScript modules. The original tools use native controls or keyboard-operable buttons; no build step is required for source demos.
 
 Begin on Carved Beat Grid. Move between pads with the arrow keys, toggle with Space, and choose **Save beat grid** to commit the draft. **Audition draft** plays a silent visual bar from the draft, not an audio sample. Press Escape in the grid to restore the saved state; stopping an audition is separate from saving. Refreshing the page does not make a saved grid into durable storage: applications that need persistence should store the [public value](docs/API.md).
+
+<a id="instrument-index"></a>
 
 ## 🪕 Instrument index
 
@@ -35,11 +39,15 @@ Begin on Carved Beat Grid. Move between pads with the arrow keys, toggle with Sp
 | Rhythm Signature | [Signature](signature/index.html) | Normalize accent, hit, and rest notation. |
 | Alignment Offset | [Offset](offset/index.html) | Calculate early or late onset relative to a reference. |
 
+<a id="use-the-rehearsal-card"></a>
+
 ## 📝 Use the rehearsal card
 
 The [printable rehearsal card](examples/rehearsal-card/index.html) pairs the original Tempo Clock and Swing Split. At 120 BPM with four beats per measure, the measure is 2,000 ms. The independent swing tool at 120 BPM and 67% splits its 500 ms beat into 335 ms and 165 ms. Change the measure to five beats: the measure becomes 2,500 ms while the swing result stays the same. A cleared or invalid field disables printing until corrected. It is a comparison sheet, not a metronome or an exported score.
 
 Read [rhythm math](docs/RHYTHM-MATH.md) for the units and worked examples.
+
+<a id="integrate-a-single-tool"></a>
 
 ## 🔌 Integrate a single tool
 
@@ -51,6 +59,8 @@ From a source checkout, copy the isolated module at `tempo/tempo.js` and its lic
 ```
 
 Use a package when you need stable exports. For the published umbrella, scope `@brajesh31-dev` to `https://npm.pkg.github.com` and authenticate locally as described in [installation](docs/INSTALL.md); never commit a registry token. For offline installs, use the tagged archives, or run `npm pack .` for the umbrella and `npm pack ./tempo` for the standalone archive. Pack files only represent a local distribution unless their registry or release is verified.
+
+<a id="guides-and-verification"></a>
 
 ## 📚 Guides and verification
 
