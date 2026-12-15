@@ -1,6 +1,6 @@
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
-import {mkdir,readFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -51,17 +51,22 @@ try{
  assert.equal(await string.getAttribute('data-amplitude'),'-8.00');
  assert.equal((await b.evaluate(e=>e.value)).grid[1][1],false);
  if(proof)await p.screenshot({path:join(proof,'board-01-preload.png')});
- await p.mouse.up();assert.equal(await pad.getAttribute('aria-pressed'),'true');
- const paint=await b.evaluate(async e=>{
+ await b.evaluate(e=>{
   const root=e.shadowRoot,str=root.querySelector('.string[data-row="1"]'),echo=root.querySelector('.echo-track[data-row="1"] .signal');
-  const started=performance.now(),samples=[];
-  await new Promise(done=>{const sample=()=>{samples.push(Number(str.dataset.amplitude));if(performance.now()-started<260)requestAnimationFrame(sample);else done()};requestAnimationFrame(sample)});
-  return {samples,echo:echo.dataset.live};
+  const pad=root.querySelector('[aria-label="Backbeat step 2"]');
+  window.sampleResonance=new Promise(done=>pad.addEventListener('click',()=>{
+   const started=performance.now(),samples=[];
+   const sample=()=>{samples.push({ms:Math.round(performance.now()-started),offset:Number(str.dataset.amplitude)});if(performance.now()-started<260)requestAnimationFrame(sample);else done({samples,echo:echo.dataset.live})};
+   requestAnimationFrame(sample);
+  },{once:true}));
  });
- assert.ok(Math.min(...paint.samples)<-1.5&&Math.max(...paint.samples)>1.5&&Math.abs(paint.samples.at(-1))<.6,JSON.stringify(paint));
+ await p.mouse.up();assert.equal(await pad.getAttribute('aria-pressed'),'true');
+ if(proof)await p.screenshot({path:join(proof,'board-02-resonance.png')});
+ const paint=await p.evaluate(()=>sampleResonance),amplitudes=paint.samples.map(s=>s.offset);
+ assert.ok(Math.min(...amplitudes)<-1.5&&Math.max(...amplitudes)>1.5&&Math.abs(amplitudes.at(-1))<.6,JSON.stringify(paint));
  assert.equal(paint.echo,'true');assert.equal(await pad.getAttribute('aria-pressed'),'true');
  assert.equal((await b.evaluate(e=>e.value)).grid[1][1],false);
- if(proof)await b.screenshot({path:join(proof,'board-02-resonance.png')});
+ if(proof)await writeFile(join(proof,'board-motion-samples.json'),JSON.stringify({preload:-8,units:'SVG units normalized to 680-wide board',...paint},null,2));
  await p.waitForFunction(()=>document.querySelector('lacquer-beat').shadowRoot.querySelector('.string[data-row="1"]').dataset.amplitude==='0.00');
  assert.equal(await pad.getAttribute('aria-pressed'),'true');
  if(proof)await b.screenshot({path:join(proof,'board-03-settled-draft.png')});
