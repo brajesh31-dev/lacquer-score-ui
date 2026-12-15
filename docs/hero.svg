@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
-<title id="title">Lacquer Score UI</title><desc id="desc">Mint strings and beat studs engraved across a dark violet lacquer notebook with copper accents.</desc>
-<defs><pattern id="scratch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 8 8 1" stroke="#b5cbbf" stroke-width=".45" stroke-opacity=".23"/></pattern><linearGradient id="lacquer" x2="0" y2="1"><stop stop-color="#614062"/><stop offset="1" stop-color="#281831"/></linearGradient></defs>
-<path fill="#1b1028" d="M0 0h1000v380H0z"/><path fill="url(#lacquer)" d="M437 81q238-56 514 0v216q-251 51-514 0Z"/><path fill="url(#scratch)" d="M437 81q238-56 514 0v216q-251 51-514 0Z"/>
-<path d="M448 91q237-51 492 0v194q-249 46-492 0Z" fill="none" stroke="#a68ba9"/>
-<path d="M473 137q219-28 440 0m-440 62q219-28 440 0m-440 62q219-28 440 0" fill="none" stroke="#9bcdc5" stroke-width="2"/>
-<path d="M705 105v174" stroke="#eab687" stroke-width="2"/><path fill="#eab687" d="m695 97 10 13 10-13z"/>
-<g fill="#c1f2e7"><circle cx="485" cy="135" r="6"/><circle cx="701" cy="123" r="6"/><circle cx="629" cy="186" r="6"/><circle cx="842" cy="191" r="6"/><circle cx="560" cy="252" r="6"/><circle cx="772" cy="249" r="6"/><circle cx="911" cy="261" r="6"/></g>
-<g font-family="Georgia,serif" font-size="66" fill="#c5f1e7"><text x="48" y="159">Lacquer</text><text x="48" y="228">Score UI</text></g>
-<g font-family="monospace" font-size="15" fill="#e5ba91" letter-spacing="3"><text x="49" y="89">RHYTHM NOTEBOOK</text><text x="49" y="296">ARRANGE / COUNT / ALIGN</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title note">
+<title id="title">Lacquer Score: the three-string board</title><desc id="note">A three-string violet instrument with a sculpted brass rim, pearl inlay, and engraved tuning marks.</desc>
+<defs><linearGradient id="rim"><stop stop-color="#f2c898"/><stop offset=".18" stop-color="#774e56"/><stop offset=".36" stop-color="#4a3446"/><stop offset=".58" stop-color="#b48c73"/><stop offset="1" stop-color="#796052"/></linearGradient><linearGradient id="lacquer" x2="0" y2="1"><stop stop-color="#765469"/><stop offset=".22" stop-color="#4a3349"/><stop offset=".72" stop-color="#2b2034"/><stop offset="1" stop-color="#614359"/></linearGradient>
+<pattern id="etch" width="19" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h16m-14 4h12" stroke="#cfb4a6" stroke-opacity=".25" stroke-width=".45"/></pattern>
+<linearGradient id="pearl"><stop stop-color="#85ada3"/><stop offset=".48" stop-color="#e5dec3"/><stop offset=".67" stop-color="#c1ded2"/><stop offset="1" stop-color="#77908a"/></linearGradient></defs>
+<path fill="#231b29" d="M0 0h1000v380H0Z"/><path d="M49 64h290m-290 246h290" stroke="#8b7181" stroke-width=".85"/>
+<text x="49" y="95" font-family="monospace" font-size="14" letter-spacing="2.7" fill="#e4b78e">STRUNG NOTEBOOK N°01</text>
+<g fill="#dfecda" font-family="Georgia,serif" font-size="67"><text x="47" y="171">Lacquer</text><text x="47" y="239">Score UI</text></g>
+<text x="49" y="286" font-family="monospace" font-size="14" letter-spacing="2.8" fill="#e4b78e">PLUCK / COUNT / ALIGN</text>
+<ellipse cx="677" cy="281" rx="278" ry="38" fill="#17121f"/>
+<path d="M449 87h451l45 47v104l-45 45H449l-43-45V134Z" fill="url(#rim)" stroke="#251925" stroke-width="3"/>
+<path d="M454 95h439l45 44v93l-43 43H454l-42-43v-92Z" fill="url(#lacquer)" stroke="#dda787"/>
+<path d="M454 95h439l45 44v93l-43 43H454l-42-43v-92Z" fill="url(#etch)"/>
+<path d="M474 114h401l38 34v74l-37 29H474l-36-29v-74Z" fill="#392a3e" stroke="#a47e76"/>
+<path d="M474 114h401l38 34v74l-37 29H474l-36-29v-74Z" fill="url(#etch)"/>
+<circle cx="466" cy="182" r="18" fill="#26192b" stroke="#be9882"/><circle cx="884" cy="182" r="18" fill="#26192b" stroke="#be9882"/>
+<path d="M489 145h12v74h-12zm365 0h12v74h-12z" fill="url(#rim)" stroke="#dec29f"/>
+<path d="M496 151h362m-362 31h362m-362 31h362" fill="none" stroke="#bac7b6" stroke-width="1.3"/>
+<g fill="url(#pearl)" stroke="#acbaa8"><circle cx="521" cy="151" r="4"/><circle cx="647" cy="151" r="4"/><circle cx="789" cy="151" r="4"/><circle cx="589" cy="182" r="4"/><circle cx="721" cy="182" r="4"/><circle cx="831" cy="182" r="4"/><circle cx="521" cy="213" r="4"/><circle cx="645" cy="213" r="4"/><circle cx="746" cy="213" r="4"/></g>
+<path d="M721 136v95m-5-97 5 4 5-4M473 257h405" stroke="#e3b589" fill="none"/>
 </svg>
