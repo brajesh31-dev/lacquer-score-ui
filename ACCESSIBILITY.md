@@ -11,4 +11,4 @@ The gallery is intentionally silent. All essential state and timing values are v
 
 Reduced motion disables geometric movement without changing elapsed durations. Automated Chromium checks cover keyboard, touch, reduced motion and mobile overflow. That is not a conformance claim: manual screen-reader combinations, forced colors and system print pagination have not been comprehensively audited.
 
-For regressions, provide the route, instrument, operating system, input method, browser, starting focus, steps and any motion setting. Use [the accessibility issue template](.github/ISSUE_TEMPLATE/accessibility.md) on GitHub.
+For regressions, provide the route, instrument, operating system, input method, browser, starting focus, steps and any motion setting. Use [the accessibility issue template](https://github.com/brajesh31-dev/lacquer-score-ui/blob/main/.github/ISSUE_TEMPLATE/accessibility.md) on GitHub.
