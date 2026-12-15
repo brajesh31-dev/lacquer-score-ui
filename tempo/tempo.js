@@ -3,7 +3,7 @@ const stud=(x,y,r,pearl)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+
 const arc=d=>'<path d="'+d+'" stroke="#d7b595" fill="none" stroke-width="1.2" stroke-linecap="round"/>';
 const brass=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#brass)"/>';
 const etch=(x,y,content)=>'<text x="'+x+'" y="'+y+'" fill="#e2c3a4" font-family="monospace" font-size="7.5" letter-spacing="1">'+content+'</text>';
-const object=(v,r)=>{const angle=Math.max(-36,Math.min(36,(v.bpm-125)*.31));return plate(107,16,86,84)+arc('M120 77q29-69 60 0')+'<g class="joint" style="transform:rotate('+angle+'deg);transform-origin:150px 78px">'+arc('M150 78V30')+stud(150,39,7,1)+'</g>'+stud(150,78,5,0)+etch(90,106,'BPM')+etch(188,106,String(v.bpm));};
+const object=(v,r)=>{const angle=Math.max(-36,Math.min(36,(v.bpm-125)*.31));return plate(107,16,86,84)+arc('M120 77q29-69 60 0')+'<g class="joint" style="transform:rotate('+angle+'deg);transform-origin:150px 78px">'+arc('M150 78V30')+stud(150,39,7,1)+'</g>'+stud(150,78,5,0)+etch(91,106,'BPM')+etch(188,106,String(v.bpm))+Array.from({length:v.beats},(_,i)=>stud(211+(i%6)*8,42+Math.floor(i/6)*10,2.4,1)).join('');};
 const fields=[["bpm", "Tempo (BPM)", "number", "120", "30", "300"], ["beats", "Beats per measure", "number", "4", "1", "24"]];
 export function calculate(v){
  if(!fields.every(([k,,t,,lo,hi])=>t==='number'?Number.isInteger(v[k])&&v[k]>=Number(lo)&&v[k]<=Number(hi):typeof v[k]==='string'&&v[k].length<=90))return null;
