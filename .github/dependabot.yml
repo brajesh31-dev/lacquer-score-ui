@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /beat
+      - /tempo
+      - /accent
+      - /grouping
+      - /count-in
+      - /rests
+      - /repetitions
+      - /swing
+      - /signature
+      - /offset
+    schedule:
+      interval: weekly
