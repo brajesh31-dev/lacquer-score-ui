@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/lacquer-score-ui-repetitions",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Practice repetition plan by Lacquer Score UI",
+  "exports": "./repetitions.js",
+  "files": [
+    "repetitions.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lacquer-score-ui.git"
+  },
+  "sideEffects": true
+}
