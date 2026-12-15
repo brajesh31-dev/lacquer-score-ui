@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/lacquer-score-ui-rests",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Rest marks by Lacquer Score UI",
+  "exports": "./rests.js",
+  "files": [
+    "rests.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/lacquer-score-ui.git"
+  },
+  "sideEffects": true
+}
